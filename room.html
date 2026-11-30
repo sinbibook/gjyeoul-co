@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html.tpl-loading body {
+        opacity: 0;
+      }
+      body {
+        opacity: 1;
+        transition: opacity 0.3s ease;
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add('tpl-loading');
+      window.__tplReveal = function () {
+        document.documentElement.classList.remove('tpl-loading');
+      };
+      setTimeout(function () {
+        window.__tplReveal && window.__tplReveal();
+      }, 3000);
+    </script>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:type" content="website" />
+    <title data-page-title>거제 여울 애견 펜션 - 객실안내</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" type="text/css" href="styles/theme.css" />
+    <link rel="stylesheet" type="text/css" href="styles/reset.css" />
+    <link rel="stylesheet" type="text/css" href="styles/style.css" />
+    <link rel="stylesheet" type="text/css" href="styles/popup.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"
+    />
+    <!-- Open Graph Meta Tags for Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="거제 여울 애견 펜션 - 객실안내" />
+  <meta property="og:description" content="전 객실 오션뷰를 감상할 수 있는 거제 여울 애견 펜션입니다. 사랑스러운 반려견과 함께 즐거운 시간 보내세요." />
+  <meta property="og:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/07/23/ASgrsDEJCm5h.jpg" />
+  <meta property="og:url" content="https://gjyeoul.co.kr" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="거제 여울 애견 펜션 - 객실안내" />
+  <meta name="twitter:description" content="전 객실 오션뷰를 감상할 수 있는 거제 여울 애견 펜션입니다. 사랑스러운 반려견과 함께 즐거운 시간 보내세요." />
+  <meta name="twitter:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/07/23/ASgrsDEJCm5h.jpg" />
+  <meta name="naver-site-verification" content="c95735e243815dbb8493a8f035563b1ba58064fe" />
+  <meta name="google-site-verification" content="A2wL4ADFqaW-AK513E_gOrO3aO-dxL-uzM0CqU0utBA" />
+</head>
+
+  <body oncontextmenu="return false;" onselectstart="return false" ondragstart="return false;">
+    <div id="wrap">
+      <div id="header-wrap"></div>
+
+      <div id="container">
+        <section id="content" class="sub2_2 sub_room sub_room_detail">
+          <!-- 서브 히어로 -->
+          <div class="sub_wide_visual visual">
+            <div class="visual_box">
+              <div class="visual_txt">
+                <strong class="ff_noto_serif" data-room-name></strong>
+                <p data-room-structure></p>
+              </div>
+              <div class="arw">
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+              </div>
+              <div class="swiper-container">
+                <div class="swiper-wrapper" data-room-hero-slides></div>
+              </div>
+              <div class="scroll_down">
+                <img src="images/common/scroll.png" alt="scroll down" />
+              </div>
+            </div>
+          </div>
+          <!--// sub_visual -->
+
+          <!-- 객실 탭 — 미리보기 li 뒤에 객실(그룹) li 를 매퍼가 생성한다 -->
+          <div class="sub_cate_wrap">
+            <div class="inner">
+              <ul data-room-nav>
+                <li><a href="./layout-map.html">미리보기</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="sub_cont">
+            <div class="title_box">
+              <h3 class="ff_noto_serif" data-room-name></h3>
+              <p>객실 정보보기</p>
+            </div>
+
+            <div class="table_box inner">
+              <!-- PC 표 (640px 초과) -->
+              <div class="price_table for_pc">
+                <table cellspacing="0" cellpadding="0" class="table_default">
+                  <thead>
+                    <tr>
+                      <th style="width: 15%">객실명</th>
+                      <th style="width: 5%">기준</th>
+                      <th style="width: 5%">최대</th>
+                      <th style="width: 20%">유형</th>
+                      <th style="width: 20%">평형</th>
+                    </tr>
+                  </thead>
+                  <tbody data-room-table-pc></tbody>
+                </table>
+                <ul class="table_text">
+                  <li data-room-amenities></li>
+                </ul>
+              </div>
+
+              <!-- 모바일 표 (640px 이하) — 평형 열을 뺀다 -->
+              <div class="price_table for_m">
+                <table cellspacing="0" cellpadding="0" class="table_default">
+                  <tbody data-room-table-mobile>
+                    <tr>
+                      <th style="width: 40%">객실명</th>
+                      <th style="width: 5%">기준</th>
+                      <th style="width: 5%">최대</th>
+                      <th style="width: 20%">유형</th>
+                    </tr>
+                  </tbody>
+                </table>
+                <ul class="table_text">
+                  <li data-room-amenities></li>
+                </ul>
+              </div>
+
+              <div class="btn_wrap">
+                <a href="#!" target="_blank" class="btn_reserve" data-booking-link>예약하기</a>
+              </div>
+            </div>
+
+            <!-- 객실 사진 3칸 콜라주 -->
+            <div class="view_img_bnr inner">
+              <div class="img">
+                <ul data-room-gallery>
+                  <li class="img01"><img src="data:," alt="" /></li>
+                  <li class="img02"><img src="data:," alt="" /></li>
+                  <li class="img03"><img src="data:," alt="" /></li>
+                </ul>
+                <div class="txt">
+                  <strong>
+                    Room Preview
+                    <br />
+                  </strong>
+                  <p>객실 미리보기</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 객실 사진 와이드 — 원본 `.wide_img` 자리다. 콜라주 바로 아래 한 장.
+                 없으면 영역째 숨긴다. 평면도와는 별개 블록이라 둘 다 있으면 둘 다 나온다. -->
+            <div class="wide_img inner" data-room-wide-wrap>
+              <img src="data:," alt="" data-room-wide-image />
+            </div>
+
+            <!-- 평면도 — 부가 정보라 이미지가 없으면 영역째 숨긴다 -->
+            <div class="wide_img inner" data-room-floorplan-wrap>
+              <img src="data:," alt="" data-room-floorplan />
+            </div>
+
+            <!-- 다른 객실 보기 -->
+            <div class="main_room">
+              <div class="title_box">
+                <h3 data-room-list-title></h3>
+                <p data-room-list-description></p>
+              </div>
+              <div class="arw">
+                <div class="swiper-button-prev">
+                  <span>&lt;&nbsp;</span>
+                  PREV
+                </div>
+                <div class="swiper-button-next">
+                  NEXT
+                  <span>&nbsp;&gt;</span>
+                </div>
+              </div>
+              <div class="room_list">
+                <div class="swiper-container">
+                  <div class="swiper-wrapper" data-room-list-slides></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!--// sub_cont -->
+        </section>
+      </div>
+
+      <div id="footer-wrap"></div>
+    </div>
+
+    <div id="popup-container"></div>
+
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script src="js/image-helpers.js"></script>
+    <script src="js/preview-handler.js"></script>
+    <script src="js/data-mapper/core/base-mapper.js"></script>
+    <script src="js/data-mapper/pages/header-footer-mapper.js"></script>
+    <script src="js/data-mapper/pages/room-mapper.js"></script>
+    <script src="js/header-footer-loader.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/pages/room.js"></script>
+    <script src="js/popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,279 @@
+/* ============================================================
+   reset.css — t-template-E2
+   원본: gjyeoul.co.kr /css/reset.css
+
+   원본 상단의 웹폰트 선언은 두 가지 문제가 있어 걷어냈다.
+   1. Noto Sans KR @font-face 6벌이 fonts.gstatic.com 구버전 경로
+      (/ea/notosanskr/v2/)를 직접 참조 → 현재 404 + CORS 미허용으로 콘솔 오류.
+   2. ZCOOL XiaoWei @import 가 두 번 중복.
+   폰트 로드는 styles/theme.css 의 Google Fonts CSS API import 로 일원화했다.
+
+   본문 기본 폰트는 var(--font-ko-main) 토큰을 통해 theme.css 가 결정한다.
+   ============================================================ */
+
+html,
+body,
+div,
+span,
+applet,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+a,
+abbr,
+acronym,
+address,
+big,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+s,
+samp,
+small,
+strike,
+strong,
+sub,
+sup,
+tt,
+var,
+b,
+u,
+i,
+center,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+embed,
+figure,
+figcaption,
+footer,
+header,
+hgroup,
+menu,
+nav,
+output,
+ruby,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  font: inherit;
+  vertical-align: baseline;
+  color: #333;
+  font-family: var(--font-ko-main), 'Malgun Gothic', '맑은 고딕', dotum, sans-serif;
+}
+/* HTML5 display-role reset for older browsers */
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section {
+  display: block;
+}
+body {
+  line-height: 1;
+}
+ol,
+ul {
+  list-style: none;
+}
+blockquote,
+q {
+  quotes: none;
+}
+blockquote:before,
+blockquote:after,
+q:before,
+q:after {
+  content: '';
+  content: none;
+}
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+div,
+ul,
+ol,
+li,
+dl,
+dt,
+dd,
+form,
+fieldset,
+input,
+textarea,
+button,
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+blockquote,
+iframe,
+th,
+td {
+  margin: 0;
+  padding: 0;
+  -webkit-text-size-adjust: none;
+}
+img {
+  border: 0 none;
+  vertical-align: middle;
+  max-width: 100%;
+}
+li {
+  list-style: none;
+}
+button {
+  background: transparent;
+  cursor: pointer;
+  vertical-align: middle;
+  margin: 0;
+}
+button,
+input[type='submit'],
+input[type='button'] {
+  background: transparent;
+  cursor: pointer;
+  *overflow: visible;
+}
+button span {
+  display: none;
+}
+input,
+button {
+  -webkit-appearance: none;
+  -webkit-border-radius: 0;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: 100%;
+  font-style: normal;
+}
+
+/* table */
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: 100%;
+}
+th {
+  vertical-align: middle;
+}
+th,
+td {
+  border-collapse: collapse;
+}
+legend,
+hr {
+  display: none;
+}
+caption {
+  text-indent: -9999em;
+  overflow: hidden;
+  height: 0;
+  font-size: 0;
+  line-height: 0;
+}
+
+/* form */
+form {
+  display: inline;
+}
+select,
+input,
+textarea {
+  color: #666;
+  font-family: var(--font-ko-main), 'Malgun Gothic', '맑은 고딕', dotum, sans-serif;
+  font-size: inherit;
+  vertical-align: middle;
+}
+fieldset,
+blockquote,
+iframe,
+button {
+  border: none;
+}
+
+/* font */
+i,
+em,
+u,
+cite {
+  font-style: normal;
+}
+em {
+  font-weight: bold;
+}
+
+/* link */
+a {
+  color: #666;
+  text-decoration: none;
+  cursor: pointer;
+}
+a:visited {
+  text-decoration: none;
+}
+a:focus {
+  text-decoration: none;
+}
+a:active {
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: none;
+}

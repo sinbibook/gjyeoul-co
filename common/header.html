@@ -1,0 +1,132 @@
+<header id="header" class="header">
+  <div class="hd_inner">
+    <div class="logo">
+      <a href="./index.html">
+        <img src="data:," alt="" data-logo-image />
+        <span class="logo_text" data-property-name></span>
+      </a>
+    </div>
+
+    <div class="hd_lnb" id="hd_lnb">
+      <ul>
+        <li class="depth1">
+          <a href="./main.html" class="depth1_a"><span>ABOUT</span></a>
+          <ul class="depth_box">
+            <li><a href="./main.html">펜션소개</a></li>
+          </ul>
+        </li>
+        <li class="depth1">
+          <a href="./layout-map.html" class="depth1_a" data-rooms-link><span>ROOMS</span></a>
+          <ul class="depth_box" data-rooms-submenu>
+            <li><a href="./layout-map.html" data-menu-id="layout-map">미리보기</a></li>
+          </ul>
+        </li>
+        <li class="depth1">
+          <a href="./facility.html" class="depth1_a"><span>SPECIAL</span></a>
+          <ul class="depth_box" data-special-submenu></ul>
+        </li>
+        <li class="depth1">
+          <a href="#!" class="depth1_a" target="_blank" data-booking-link><span>RESERVE</span></a>
+          <ul class="depth_box">
+            <li><a href="#!" target="_blank" data-booking-link>예약하기</a></li>
+            <li><a href="./reservation.html">이용안내</a></li>
+          </ul>
+        </li>
+        <li class="depth1" data-travel-menu>
+          <a href="./nearby-attractions.html" class="depth1_a"><span>TRAVEL</span></a>
+          <ul class="depth_box">
+            <li>
+              <a href="./nearby-attractions.html" data-menu-id="nearby-attractions">주변여행지</a>
+            </li>
+          </ul>
+        </li>
+        <li class="depth1">
+          <a href="./directions.html" class="depth1_a"><span>LOCATION</span></a>
+          <ul class="depth_box">
+            <li><a href="./directions.html">오시는길</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="hd_right">
+      <!-- data-* 속성 : data-homepage-socialLinks-blog (homepage.socialLinks.blog) → 네이버 버튼
+                        data-homepage-socialLinks-instagram (homepage.socialLinks.instagram) → 인스타그램 버튼
+           PC·태블릿(641px 이상) 헤더 YBS 앞. 640px 이하는 헤더에서 숨기고 아래 aside 하단에 같은 버튼을 둔다.
+           값이 없으면 숨김 — 매핑 전 깜빡임이 없도록 기본 숨김, 둘 다 없으면 래퍼([data-social-wrap])째 숨긴다 -->
+      <span class="sns hidden-social-link" data-social-wrap>
+        <a href="#!" class="hidden-social-link" data-homepage-socialLinks-blog>
+          <img src="images/n_logo.png" alt="네이버" />
+        </a>
+        <a href="#!" class="hidden-social-link" data-homepage-socialLinks-instagram>
+          <img src="images/insta_logo.png" alt="인스타그램" />
+        </a>
+      </span>
+
+      <span class="ybs_wrap" data-ybs-wrap>
+        <a href="#!" class="btn_ybs" target="_blank" data-ybs-button>YBS</a>
+      </span>
+
+      <a href="#!" class="btn_reservation" target="_blank" data-booking-link>
+        <span class="reservation_wrap">
+          <img src="images/common/reser1.png" alt="" class="icon_white" />
+          <img src="images/common/reser2.png" alt="" class="icon_black" />
+          <span class="txt">RESERVATION</span>
+          <img src="images/common/price.png" alt="특가" class="badge_price" />
+        </span>
+      </a>
+
+      <a href="#" class="btn_menu" aria-label="메뉴 열기">
+        <img src="images/common/mobile_menu.png" alt="" />
+      </a>
+    </div>
+  </div>
+
+  <div class="aside">
+    <div class="aisde_inner">
+      <a href="#" class="btn_close" aria-label="닫기"></a>
+      <div class="aside_box">
+        <div class="depth1">ABOUT</div>
+        <ul class="depth_list">
+          <li><a href="./main.html">펜션소개</a></li>
+        </ul>
+
+        <div class="depth1">ROOMS</div>
+        <ul class="depth_list" data-rooms-submenu>
+          <li><a href="./layout-map.html" data-menu-id="layout-map">미리보기</a></li>
+        </ul>
+
+        <div class="depth1">SPECIAL</div>
+        <ul class="depth_list" data-special-submenu></ul>
+
+        <div class="depth1">RESERVE</div>
+        <ul class="depth_list">
+          <li><a href="#!" target="_blank" data-booking-link>예약하기</a></li>
+          <li><a href="./reservation.html">이용안내</a></li>
+        </ul>
+
+        <div class="depth1" data-travel-menu>TRAVEL</div>
+        <ul class="depth_list" data-travel-menu>
+          <li>
+            <a href="./nearby-attractions.html" data-menu-id="nearby-attractions">주변여행지</a>
+          </li>
+        </ul>
+
+        <div class="depth1">LOCATION</div>
+        <ul class="depth_list">
+          <li><a href="./directions.html">오시는길</a></li>
+        </ul>
+
+        <!-- 640px 이하(폰) 네이버·인스타그램 버튼 — 헤더에 자리가 없어 메뉴 목록 아래로. 641px 이상은 숨김 -->
+        <div class="sns_aside hidden-social-link" data-social-wrap>
+          <a href="#!" class="hidden-social-link" data-homepage-socialLinks-blog>
+            <img src="images/n_logo.png" alt="네이버" />
+          </a>
+          <a href="#!" class="hidden-social-link" data-homepage-socialLinks-instagram>
+            <img src="images/insta_logo.png" alt="인스타그램" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

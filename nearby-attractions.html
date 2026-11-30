@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html.tpl-loading body {
+        opacity: 0;
+      }
+      body {
+        opacity: 1;
+        transition: opacity 0.3s ease;
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add('tpl-loading');
+      window.__tplReveal = function () {
+        document.documentElement.classList.remove('tpl-loading');
+      };
+      setTimeout(function () {
+        window.__tplReveal && window.__tplReveal();
+      }, 3000);
+    </script>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:type" content="website" />
+    <title data-page-title>거제 여울 애견 펜션</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" type="text/css" href="styles/theme.css" />
+    <link rel="stylesheet" type="text/css" href="styles/reset.css" />
+    <link rel="stylesheet" type="text/css" href="styles/style.css" />
+    <link rel="stylesheet" type="text/css" href="styles/popup.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"
+    />
+    <!-- Open Graph Meta Tags for Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="거제 여울 애견 펜션" />
+  <meta property="og:description" content="전 객실 오션뷰를 감상할 수 있는 거제 여울 애견 펜션입니다. 사랑스러운 반려견과 함께 즐거운 시간 보내세요." />
+  <meta property="og:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/07/23/ASgrsDEJCm5h.jpg" />
+  <meta property="og:url" content="https://gjyeoul.co.kr" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="거제 여울 애견 펜션" />
+  <meta name="twitter:description" content="전 객실 오션뷰를 감상할 수 있는 거제 여울 애견 펜션입니다. 사랑스러운 반려견과 함께 즐거운 시간 보내세요." />
+  <meta name="twitter:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/07/23/ASgrsDEJCm5h.jpg" />
+  <meta name="naver-site-verification" content="c95735e243815dbb8493a8f035563b1ba58064fe" />
+  <meta name="google-site-verification" content="A2wL4ADFqaW-AK513E_gOrO3aO-dxL-uzM0CqU0utBA" />
+</head>
+
+  <body oncontextmenu="return false;" onselectstart="return false" ondragstart="return false;">
+    <div id="wrap">
+      <div id="header-wrap"></div>
+
+      <div id="container">
+        <section id="content" class="sub6_1 sub_travel">
+          <!-- 서브 히어로 -->
+          <div class="sub_wide_visual visual">
+            <div class="visual_box">
+              <div class="visual_txt">
+                <strong>Travel</strong>
+                <p data-property-caption="{name}, 주변여행지"></p>
+              </div>
+              <div class="swiper-container">
+                <div class="swiper-wrapper" data-nearby-hero-slides></div>
+              </div>
+              <div class="scroll_down">
+                <img src="images/common/scroll.png" alt="scroll down" />
+              </div>
+            </div>
+          </div>
+          <!--// sub_visual -->
+
+          <div class="sub_cate_wrap">
+            <div class="inner">
+              <ul>
+                <li class="on"><a href="./nearby-attractions.html">주변여행지</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="sub_cont">
+            <div class="title_box">
+              <h3 data-nearby-title></h3>
+              <p data-nearby-subtitle></p>
+            </div>
+
+            <!-- 여행지 목록 — 매퍼가 li 를 생성한다 (strong:before 가 01. 02. 번호를 붙인다) -->
+            <div class="travel_list inner">
+              <ul data-nearby-list></ul>
+            </div>
+          </div>
+          <!--// sub_cont -->
+        </section>
+      </div>
+
+      <div id="footer-wrap"></div>
+    </div>
+
+    <div id="popup-container"></div>
+
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script src="js/image-helpers.js"></script>
+    <script src="js/preview-handler.js"></script>
+    <script src="js/data-mapper/core/base-mapper.js"></script>
+    <script src="js/data-mapper/pages/header-footer-mapper.js"></script>
+    <script src="js/data-mapper/pages/nearby-attractions-mapper.js"></script>
+    <script src="js/header-footer-loader.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/pages/nearby-attractions.js"></script>
+    <script src="js/popup.js"></script>
+  </body>
+</html>

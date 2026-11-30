@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html.tpl-loading body {
+        opacity: 0;
+      }
+      body {
+        opacity: 1;
+        transition: opacity 0.3s ease;
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add('tpl-loading');
+      window.__tplReveal = function () {
+        document.documentElement.classList.remove('tpl-loading');
+      };
+      setTimeout(function () {
+        window.__tplReveal && window.__tplReveal();
+      }, 3000);
+    </script>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:type" content="website" />
+    <title data-page-title>거제 여울 애견 펜션 - 오시는길</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" type="text/css" href="styles/theme.css" />
+    <link rel="stylesheet" type="text/css" href="styles/reset.css" />
+    <link rel="stylesheet" type="text/css" href="styles/style.css" />
+    <link rel="stylesheet" type="text/css" href="styles/popup.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"
+    />
+    <!-- Open Graph Meta Tags for Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="거제 여울 애견 펜션 - 오시는길" />
+  <meta property="og:description" content="전 객실 오션뷰를 감상할 수 있는 거제 여울 애견 펜션입니다. 사랑스러운 반려견과 함께 즐거운 시간 보내세요." />
+  <meta property="og:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/07/23/ASgrsDEJCm5h.jpg" />
+  <meta property="og:url" content="https://gjyeoul.co.kr" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="거제 여울 애견 펜션 - 오시는길" />
+  <meta name="twitter:description" content="전 객실 오션뷰를 감상할 수 있는 거제 여울 애견 펜션입니다. 사랑스러운 반려견과 함께 즐거운 시간 보내세요." />
+  <meta name="twitter:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/07/23/ASgrsDEJCm5h.jpg" />
+  <meta name="naver-site-verification" content="c95735e243815dbb8493a8f035563b1ba58064fe" />
+  <meta name="google-site-verification" content="A2wL4ADFqaW-AK513E_gOrO3aO-dxL-uzM0CqU0utBA" />
+</head>
+
+  <body oncontextmenu="return false;" onselectstart="return false" ondragstart="return false;">
+    <div id="wrap">
+      <div id="header-wrap"></div>
+
+      <div id="container">
+        <section id="content" class="sub1_3 sub_about">
+          <!-- 서브 히어로 -->
+          <div class="sub_wide_visual visual">
+            <div class="visual_box">
+              <div class="visual_txt">
+                <strong>Traffic</strong>
+                <p data-property-caption="{name} 오시는길"></p>
+              </div>
+              <div class="swiper-container">
+                <div class="swiper-wrapper" data-directions-hero-slides></div>
+              </div>
+              <div class="scroll_down">
+                <img src="images/common/scroll.png" alt="scroll down" />
+              </div>
+            </div>
+          </div>
+          <!--// sub_visual -->
+
+          <div class="sub_cate_wrap">
+            <div class="inner">
+              <ul>
+                <li class="on"><a href="./directions.html">오시는길</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="sub_cont">
+            <div class="title_box">
+              <h3 data-directions-body-title></h3>
+              <p data-directions-body-description></p>
+            </div>
+
+            <div class="map_box inner">
+              <!-- 원본은 daum roughmap 임베드(업체 고정 key)였다.
+                   숙소별 좌표(property.latitude/longitude)를 쓰려고 kakao-maps-sdk 로 교체했다. -->
+              <div id="kakao-map"></div>
+            </div>
+
+            <div class="info_box">
+              <div class="img" data-directions-info-image></div>
+              <!-- notice 블록마다 dt(제목) + dd(본문) 한 쌍을 생성한다 -->
+              <dl data-directions-notice></dl>
+            </div>
+          </div>
+          <!--// sub_cont -->
+        </section>
+      </div>
+
+      <div id="footer-wrap"></div>
+    </div>
+
+    <div id="popup-container"></div>
+
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script src="js/image-helpers.js"></script>
+    <script src="js/kakao-maps-sdk.js"></script>
+    <script src="js/preview-handler.js"></script>
+    <script src="js/data-mapper/core/base-mapper.js"></script>
+    <script src="js/data-mapper/pages/header-footer-mapper.js"></script>
+    <script src="js/data-mapper/pages/directions-mapper.js"></script>
+    <script src="js/header-footer-loader.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/pages/directions.js"></script>
+    <script src="js/popup.js"></script>
+  </body>
+</html>
