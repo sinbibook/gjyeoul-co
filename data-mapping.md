@@ -386,7 +386,7 @@ WCAG AA(4.5:1)에 못 미친다. **원본 디자인 유지를 우선해 그대�
 | 섹션 키     | 대응 영역                                                              |
 | ----------- | ---------------------------------------------------------------------- |
 | `hero`      | 히어로 비주얼                                                          |
-| `essence`   | Room's Preview 헤딩                                                    |
+| `essence`   | Room's Preview 헤딩 + `essence.images[0]` = 히어로 타이틀 로고 (있으면 영문명 대신 로고, description `hero_logo_only` 면 Welcome To 숨김·원본 크기) |
 | `gallery`   | Special Info 헤딩 (부대시설 목록 헤딩)                                 |
 | `signature` | **main.html 외경 갤러리 설명** — `pages.main` 에 자리가 없어 빌려 쓴다 |
 | `closing`   | **main.html 고정 배경 배너 이미지** — 〃 (D2 도 같은 방식)             |
@@ -395,7 +395,7 @@ WCAG AA(4.5:1)에 못 미친다. **원본 디자인 유지를 우선해 그대�
 
 | `data-*`                                | 요소                           | JSON 경로                                | 폴백                                                                                    |
 | --------------------------------------- | ------------------------------ | ---------------------------------------- | --------------------------------------------------------------------------------------- |
-| `data-index-hero-title`                 | `.visual_txt strong`           | `hero.title`                             | `customFields.property.nameEn` → `property.nameEn`                                      |
+| `data-index-hero-title`                 | `.visual_txt strong`           | `essence.images[isSelected][0]` 로고가 있으면 `<img>`, 없으면 `hero.title` | `customFields.property.nameEn` → `property.nameEn`                                      |
 | `data-index-hero-description`           | `.visual_txt p`                | `hero.description`                       | **폴백 없음** — 비면 `<p>` 째 숨김                                                      |
 | `data-index-hero-slides`                | `.main_visual .swiper-wrapper` | `hero.images[isSelected]` (배경 `cover`) | placeholder 슬라이드 1장                                                                |
 | `data-index-room-title`                 | `.main_room h3`                | `essence.title`                          | `Room's Preview`                                                                        |

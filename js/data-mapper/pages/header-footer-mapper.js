@@ -386,7 +386,7 @@
     var footer = this.getCustomFields().footer || {};
     var footerMarks = footer;
     var marks = Array.isArray(footerMarks.ruralStayMarks)
-      ? footerMarks.ruralStayMarks.slice(0, 2)
+      ? footerMarks.ruralStayMarks.slice(0, 3)
       : [footerMarks.ruralStayMark];
     var markUrl = marks.some(function (mark) { return mark && mark.url; });
 
@@ -400,8 +400,8 @@
         var mark = marks[index];
         var url = mark && mark.url ? String(mark.url) : '';
         img.style.display = url ? 'inline-block' : 'none';
-        img.style.maxWidth = count > 1 ? 'calc((100% - 12px) / 2)' : '';
-        img.style.marginLeft = index && url && marks[0] && marks[0].url ? '12px' : '';
+        img.style.maxWidth = count > 1 ? 'calc((100% - ' + 12 * (count - 1) + 'px) / ' + count + ')' : '';
+        img.style.marginLeft = url && marks.slice(0, index).some(function (prev) { return prev && prev.url; }) ? '12px' : '';
         if (!url) {
           img.removeAttribute('src');
           return;

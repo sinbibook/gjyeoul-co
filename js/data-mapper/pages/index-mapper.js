@@ -54,12 +54,42 @@
   // 제목은 hero.title → customFields.property.nameEn(영문 숙소명) 순으로 떨어진다.
   // 설명은 폴백 없이 hero.description 만 쓰고, 비면 <p> 째 숨긴다.
   // (subtitle 로 폴백하면 백오피스에서 의도적으로 비운 경우를 되살려 버린다)
+  // 히어로 타이틀 — essence.images[0](타이틀 로고)가 있으면 글자 대신 로고를 띄운다.
+  // 원본 히어로 타이틀 자리가 로고 이미지인 숙소용 (파트너 요청 title.png, 여수헤미쉬 · 제이플러스).
+  // essence 는 Room's Preview 헤딩이라 사진을 안 써서 그 칸을 빌린다 (A형과 같은 자리).
+  // 로고 description 이 'hero_logo_only' 면 원본이 로고만 띄우는 숙소라 Welcome To 를 숨기고 원본 크기로 띄운다.
+  // 로고를 지우면(선택 해제 포함) 지금처럼 hero.title → 영문 숙소명 글자로 돌아간다.
+  IndexMapper.prototype.mapHeroTitle = function (titleText) {
+    var essence = this.getSection().essence || {};
+    var logo = this.getSelectedImages(essence.images || [])[0];
+    var logoUrl = logo && logo.url;
+    var logoOnly = !!logoUrl && logo.description === 'hero_logo_only';
+
+    document.querySelectorAll('[data-index-hero-title]').forEach(function (el) {
+      var box = el.closest('.visual_txt');
+      if (box) box.classList.toggle('logo-only', logoOnly);
+      el.classList.toggle('has-logo', !!logoUrl);
+      if (!logoUrl) {
+        el.textContent = titleText;
+        return;
+      }
+      var img = el.querySelector('img');
+      if (!img) {
+        el.textContent = '';
+        img = document.createElement('img');
+        el.appendChild(img);
+      }
+      if (img.getAttribute('src') !== logoUrl) img.src = logoUrl;
+      img.alt = titleText;
+    });
+  };
+
   IndexMapper.prototype.mapHero = function () {
     var self = this;
     var hero = this.getSection().hero || {};
     var images = this.getSelectedImages(hero.images || []);
 
-    setAllText('[data-index-hero-title]', this.firstText(hero.title, this.getPropertyNameEn()));
+    this.mapHeroTitle(this.firstText(hero.title, this.getPropertyNameEn()));
 
     var desc = this.cleanText(hero.description);
     document.querySelectorAll('[data-index-hero-description]').forEach(function (el) {
