@@ -1438,3 +1438,21 @@ about[i].images[0].description
   매퍼는 이름만 바꾼다**.
 - 값이 없을 때(백오피스 미입력 → `""`) 는 건드리지 않으므로 기존 트립일레븐 문구가 그대로 남는다.
 - `trip11.kr` 링크는 변경하지 않는다.
+
+---
+
+## landing.html (선택 기능 — 여러 숙소 게이트)
+
+헤더/푸터가 없는 별도 페이지다. 한 운영자가 여러 숙소를 가진 경우 홈에 들어가기 전에 숙소 카드 1~3장을 보여 준다 (t-template-A 와 같은 구현).
+
+- `pages.landing.sections[0].enabled === true` 면 `index.html` 진입을 `landing.html` 로 되돌린다 (`index-mapper.js` 의 `shouldEnterLanding` · `earlyLandingGate`).
+- 어드민 미리보기(iframe), 같은 사이트 안에서 온 경우, 카드에 등록된 연결 숙소 도메인에서 온 경우는 건너뛴다. 쿼리 파라미터 없이 `document.referrer` 로만 가른다.
+- `enabled !== true` 인데 `landing.html` 을 직접 열면 `404.html` 로 보낸다.
+
+| data-\* 속성 / 요소     | JSON 경로 (`pages.landing.sections[0]` 기준)                                        |
+| ---------------------- | ----------------------------------------------------------------------------------- |
+| `data-landing-cards`   | `about[]` — `order` 순으로 li 동적 생성, `data-count` = `min(카드 수, 3)`             |
+| `.landing_card_bg`     | `about[i].images` 중 선택된 첫 장                                                   |
+| `.landing_card_logo_img` | `hero.images` 중 `blockId === about[i].blockId` (없으면 `about[i].propertyName` 글자) |
+| `.landing_card_title`  | `about[i].title` (입력했을 때만)                                                    |
+| 카드 링크(새 탭)       | `about[i].propertyId === property.id` → `./index.html`, 그 외 → `about[i].domain`, 도메인이 없으면 이동 없음 |

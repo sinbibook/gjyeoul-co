@@ -112,7 +112,8 @@
     var property = this.getProperty();
     var parts = [];
 
-    var usage = this.cleanText(property.usageGuide);
+    // ⚠️ usageGuide 뒤에 붙는 채널 문구 블록은 걷어낸다 (base-mapper stripChannelBlocks)
+    var usage = this.cleanText(this.stripChannelBlocks(property.usageGuide));
     var checkInOut = this.cleanText(property.checkInOutInfo);
     var reservation = this.cleanText(property.reservationGuide);
 
