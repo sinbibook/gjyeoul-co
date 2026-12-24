@@ -107,7 +107,11 @@ if (typeof window.PreviewHandler === 'undefined') {
           this.handlePageNavigation(event.data);
           break;
         case 'section_update':
-          await this.handleSectionUpdate(data, event.data);
+          if (event.data.page === 'landing') {
+            await this.handleLandingSectionUpdate(event.data);
+          } else {
+            await this.handleSectionUpdate(data, event.data);
+          }
           break;
         case 'THEME_UPDATE':
           this.handleThemeUpdate(data);
@@ -173,6 +177,28 @@ if (typeof window.PreviewHandler === 'undefined') {
       await this.renderTemplate(this.currentData);
       this.refreshPopupFromTemplate(this.currentData);
       this.notifyRenderComplete('UPDATE_COMPLETE');
+    }
+
+    // section_update(page: 'landing') — 카드(about)·로고(hero)·켜기(enabled) 값을 landing 섹션에 바로 반영한다.
+    // 기존 handleSectionUpdate 는 data 만 루트에 병합해 page/section 을 모르므로 랜딩은 따로 처리한다.
+    async handleLandingSectionUpdate(message) {
+      if (!this.isInitialized || !this.currentData || !message.section) return;
+
+      const homepage = this.currentData.homepage || {};
+      const pages = (homepage.customFields && homepage.customFields.pages) || {};
+      const currentSection =
+        (pages.landing && pages.landing.sections && pages.landing.sections[0]) || {};
+      const landing = {
+        sections: [Object.assign({}, currentSection, { [message.section]: message.data })]
+      };
+
+      this.currentData = this.mergeData(this.currentData, {
+        homepage: { customFields: { pages: { landing: landing } } }
+      });
+
+      // 다른 페이지를 보고 있을 때는 다시 그릴 것이 없다
+      if (this.getCurrentPageType() === 'landing') await this.renderTemplate(this.currentData);
+      this.notifyRenderComplete('SECTION_UPDATE_COMPLETE');
     }
 
     async handleSectionUpdate(data, message) {
@@ -428,7 +454,8 @@ if (typeof window.PreviewHandler === 'undefined') {
         reservation: 'reservation.html',
         directions: 'directions.html',
         nearbyAttractions: 'nearby-attractions.html',
-        layoutMap: 'layout-map.html'
+        layoutMap: 'layout-map.html',
+        landing: 'landing.html'
       };
 
       const targetPage = pageMap[messageData.page];
@@ -514,6 +541,11 @@ if (typeof window.PreviewHandler === 'undefined') {
         case 'layoutMap':
           if (window.LayoutMapMapper) mapper = new LayoutMapMapper();
           break;
+        case 'landing':
+          if (window.LandingMapper) mapper = new LandingMapper();
+          break;
+        case '404':
+          break;
         default:
           return;
       }
@@ -523,6 +555,11 @@ if (typeof window.PreviewHandler === 'undefined') {
         mapper.isDataLoaded = true;
         await mapper.mapPage();
         if (window.__tplReveal) window.__tplReveal(); // 매핑 완료 → 화면 노출(페이드인)
+      }
+
+      // landing 게이트는 헤더/푸터가 없는 별도 페이지라 대기·매핑할 대상이 없다.
+      if (currentPage === 'landing') {
+        return;
       }
 
       await this.waitForHeaderDOM();
@@ -573,6 +610,8 @@ if (typeof window.PreviewHandler === 'undefined') {
       if (path.includes('directions.html')) return 'directions';
       if (path.includes('nearby-attractions.html')) return 'nearbyAttractions';
       if (path.includes('layout-map.html')) return 'layoutMap';
+      if (path.includes('landing.html')) return 'landing';
+      if (path.includes('404.html')) return '404';
 
       return 'index';
     }
@@ -630,7 +669,8 @@ if (typeof window.PreviewHandler === 'undefined') {
         reservation: 'ReservationMapper',
         directions: 'DirectionsMapper',
         nearbyAttractions: 'NearbyAttractionsMapper',
-        layoutMap: 'LayoutMapMapper'
+        layoutMap: 'LayoutMapMapper',
+        landing: 'LandingMapper'
       };
 
       const mapperClass = mapperConfig[currentPage];
